@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Learning Money Widget</title>
+  <style>
+    body {
+      font-family: "Courier New MS", cursive, sans-serif;
+      background: #fff5f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .widget {
+      background: #ffe6f2;
+      border-radius: 25px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 30px;
+      width: 300px;
+      transition: all 0.3s ease-in-out;
+    }
+    .widget:hover {
+      transform: scale(1.05);
+    }
+    h2 {
+      font-size: 22px;
+      color: #ff69b4;
+      margin-bottom: 15px;
+    }
+    .money {
+      font-size: 40px;
+      color: #4caf50;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+    button {
+      background: #ff99cc;
+      border: none;
+      border-radius: 15px;
+      padding: 10px 18px;
+      margin: 5px;
+      font-size: 16px;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #ff69b4;
+    }
+    input {
+      width: 60px;
+      padding: 5px;
+      border-radius: 10px;
+      border: 2px solid #ffb6c1;
+      text-align: center;
+    }
+    .emoji {
+      font-size: 50px;
+    }
+  </style>
+</head>
+<body>
+  <div class="widget">
+    <div class="emoji">🦊</div>
+    <h2>Learning to Money</h2>
+    <div class="money" id="money">0 CHF</div>
+    <input type="number" id="hours" placeholder="h" min="0">
+    <button onclick="setHours()">Setzen</button>
+    <br>
+    <button onclick="addHour()">+1h</button>
+    <button onclick="resetMoney()">Reset</button>
+  </div>
+
+  <script>
+    let rate = 10; // Euro pro Stunde
+    let hours = 0;
+
+    function updateMoney() {
+      let amount = hours * rate;
+      document.getElementById("money").innerText = amount + " CHf";
+    }
+
+    function addHour() {
+      hours++;
+      updateMoney();
+    }
+
+    function setHours() {
+      let input = document.getElementById("hours").value;
+      hours = parseInt(input) || 0;
+      updateMoney();
+    }
+
+    function resetMoney() {
+      hours = 0;
+      updateMoney();
+    }
+
+    updateMoney();
+  </script>
+</body>
+</html>
